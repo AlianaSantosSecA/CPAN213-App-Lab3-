@@ -1,45 +1,46 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import { ContactProvider } from './src/utils/ContactContext';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+// Import your screens
+import ContactListScreen from './src/screens/ContactList/ContactListScreen';
+import AddContactScreen from './src/screens/AddContact/AddContactScreen';
+// If you have a ContactDetails screen, import it; otherwise remove the Stack.Screen below
+import ContactDetailsScreen from './src/screens/ContactDetails/ContactDetailsScreen';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+const Stack = createStackNavigator();
 
+const App = () => {
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <ContactProvider>
+      <NavigationContainer>
+        <Stack.Navigator
+          initialRouteName="Contacts"
+          screenOptions={{
+            headerStyle: { backgroundColor: '#9f6f56' }, // optional header color
+            headerTintColor: '#fff', // optional header text color
+          }}
+        >
+          <Stack.Screen
+            name="Contacts"
+            component={ContactListScreen}
+            options={{ title: 'My Contacts' }}
+          />
+          <Stack.Screen
+            name="AddContact"
+            component={AddContactScreen}
+            options={{ title: 'Add Contact' }}
+          />
+          <Stack.Screen
+            name="ContactDetails"
+            component={ContactDetailsScreen}
+            options={{ title: 'Contact Details' }}
+          />
+        </Stack.Navigator>
+      </NavigationContainer>
+    </ContactProvider>
   );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
+};
 
 export default App;
